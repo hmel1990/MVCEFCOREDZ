@@ -1,0 +1,30 @@
+﻿@model IEnumerable<Book>
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<h1>Book List</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Название</th>
+            <th>Автор</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.Title</td>
+                <td>@book.Author</td>
+                <td>
+                    <a asp-controller="Home" asp-action="Details" asp-route-id="@book.Id" class="btn btn-info rounded-pill px-4">
+                        📖 Подробнее
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

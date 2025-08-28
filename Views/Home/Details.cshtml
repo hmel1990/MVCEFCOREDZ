@@ -1,0 +1,62 @@
+﻿@using MVCEFCOREDZ.ViewModel
+
+@model DetailsViewModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h2>@Model.Book?.Title</h2>
+
+@if (Model.Book != null)
+{
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title">@Model.Book.Title</h5>
+            <p class="card-text"><strong>Автор:</strong> @Model.Book.Author</p>
+            <p class="card-text"><strong>Жанр:</strong> @Model.Book.Genre</p>
+            <p class="card-text"><strong>Цена:</strong> @Model.Book.Price.ToString("C")</p>
+        </div>
+    </div>
+
+    <h4>Комментарии</h4>
+    @if (Model.Coments != null && Model.Coments.Any())
+    {
+        <ul class="list-group mb-4">
+            @foreach (var coment in Model.Coments)
+            {
+                <li class="list-group-item">
+                    <p>@coment.Coment</p>
+                    <small class="text-muted">Оставлен: @coment.PostedDate.ToString("g")</small>
+                </li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p>Комментариев пока нет.</p>
+    }
+
+}
+else
+{
+    <div class="alert alert-warning">Книга не найдена.</div>
+}
+
+
+<form asp-controller="Home" asp-action="AddComent" method="post">
+    <div class="form-group">
+        <label asp-for="Coment" class="form-label">Комментарий</label>
+        <textarea asp-for="Coment" class="form-control" rows="4" placeholder="Напишите ваш комментарий здесь..."></textarea>
+    </div>
+
+    <input type="hidden" asp-for="BookId" />
+
+    <div class="d-flex justify-content-between align-items-center gap-3 mt-3">
+        <input type="submit" class="btn btn-success rounded-pill px-4 flex-fill" value="💬 Оставить комментарий" />
+        <a asp-controller="Home" asp-action="Index" class="btn btn-success rounded-pill px-4 flex-fill text-center">
+            ← Назад к списку книг
+        </a>
+    </div>
+
+</form>
